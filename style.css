@@ -215,3 +215,18 @@ body.desktop-body {
     color: #0f172a;
     background: transparent;
 }
+
+.sim-content {
+    width: 800px;
+    height: 500px;
+    background-color: var(--bg-space-void);
+    display: flex;
+}
+
+.sim-content iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+}
