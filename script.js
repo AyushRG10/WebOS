@@ -2,6 +2,7 @@
 const topBar = document.querySelector("#topBar");
 const timeText = document.querySelector("#time");
 const notesArea = document.querySelector("#notesArea");
+const activeWindowTag = document.querySelector("#activeWindowTag");
 
 let currentZIndex = 10;
 let activeSelectedIcon = null;
@@ -24,11 +25,14 @@ function openWindow(windowElement) {
 function closeWindow(windowElement) {
   if (!windowElement) return;
   windowElement.style.display = "none";
+  updateActiveWindowTag("Desktop");
 }
 
 function bringToFront(windowElement) {
   currentZIndex++;
   windowElement.style.zIndex = currentZIndex;
+  const headerText = windowElement.querySelector(".headertext")
+  updateActiveWindowTag(headerText.innerText)
 }
 
 function initializeWindow(windowId) {
@@ -94,6 +98,19 @@ if (notesArea) {
     localStorage.setItem('webps_hacker_notes', notesArea.value);
   });
 }
+
+//Active Window Tag
+function updateActiveWindowTag(title) {
+  if (activeWindowTag) {
+    activeWindowTag.innerText = title;
+  }
+}
+
+document.addEventListener("mousedown", (e) => {
+  if (e.target == document.body || e.target.id == "desktopApps") {
+    updateActiveWindowTag("Desktop");
+  }
+});
 
 //initialize windows
 initializeWindow("welcome");
