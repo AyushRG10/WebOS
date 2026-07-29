@@ -1,22 +1,63 @@
+//Elements
+const topBar = document.querySelector("#topBar");
+const timeText = document.querySelector("#time");
+const notesArea = document.querySelector("#notesArea");
+
+let currentZIndex = 10;
+let activeSelectedIcon = null;
+
+//Time
 function updateTime() {
-    var currentTime = new Date().toLocaleString();
-    var timeText = document.querySelector("#time");
-    timeText.innerHTML = currentTime;
+  const currentTime = new Date().toLocaleString();
+  if (timeText) timeText.innerHTML = currentTime;
 }
 setInterval(updateTime, 1000);
+updateTime();
 
-dragElement(document.getElementById("welcome"));
-function dragElement(element) {
-  var initialX = 0;
-  var initialY = 0;
-  var currentX = 0;
-  var currentY = 0;
+//Windows
+function openWindow(windowElement) {
+  if (!windowElement) return;
+  windowElement.style.display = "block";
+  bringToFront(windowElement);
+}
 
-  if (document.getElementById(element.id + "header")) {
-    document.getElementById(element.id + "header").onmousedown = startDragging;
-  } else {
-    element.onmousedown = startDragging;
-  }
+function closeWindow(windowElement) {
+  if (!windowElement) return;
+  windowElement.style.display = "none";
+}
+
+function bringToFront(windowElement) {
+  currentZIndex++;
+  windowElement.style.zIndex = currentZIndex;
+}
+
+function initializeWindow(windowId) {
+  const win = document.querySelector(`#${windowId}`);
+  const header = document.querySelector(`#${windowId}header`);
+  const closeBtn = document.querySelector(`#${windowId}close`);
+  const openBtn = document.querySelector(`#${windowId}open`);
+
+  if (!win) return;
+
+  // Open/Close triggers
+  if (openBtn) openBtn.addEventListener("click", () => openWindow(win));
+  if (closeBtn) closeBtn.addEventListener("click", () => closeWindow(win));
+
+  // Focus window on click
+  win.addEventListener("mousedown", () => bringToFront(win));
+
+  // Enable Draggability
+  makeDraggable(win, header);
+}
+
+//drag logic
+function makeDraggable(element, handle) {
+  let initialX = 0, initialY = 0;
+  let currentX = 0, currentY = 0;
+
+  const dragHandle = handle || element;
+
+  dragHandle.onmousedown = startDragging;
 
   function startDragging(e) {
     e = e || window.event;
@@ -46,71 +87,17 @@ function dragElement(element) {
   }
 }
 
-var welcomeScreen = document.querySelector("#welcome");
-
-function closeWindow(element) {
-  element.style.display = "none";
+//notes
+if (notesArea) {
+  notesArea.value = localStorage.getItem('webps_hacker_notes') || "";
+  notesArea.addEventListener("input", () => {
+    localStorage.setItem('webps_hacker_notes', notesArea.value);
+  });
 }
 
-var topBar = document.querySelector("#top");
-
-function openWindow(element) {
-  element.style.display = "block";
-  biggestIndex++;
-  element.style.zIndex = biggestIndex;
-  topBar.style.zIndex = biggestIndex + 1;
-}
-
-var welcomeScreenClose = document.querySelector("#welcomeclose");
-var welcomeScreenOpen = document.querySelector("#welcomeopen");
-
-welcomeScreenClose.addEventListener("click", function () {
-  closeWindow(welcomeScreen)
-})
-welcomeScreenOpen.addEventListener("click", function () {
-  openWindow(welcomeScreen);
-})
-
-var selectedIcon = undefined;
-
-function selectedIcon(element) {
-  element.classList.add("selected");
-  selectedIcon = element;
-}
-
-function handleIconTap(element) {
-  if (element.classList.contains("selected")) {
-    deselectIcon(element);
-    openWindow(window);
-  } else {
-    selectedIcon(element);
-  }
-}
-
-dragElement(document.querySelector("#notes"));
-var notesScreen = document.querySelector("#notes");
-var notesScreenClose = document.querySelector("#notesclose");
-var notesScreenOpen = document.querySelector("#notesopen")
-notesScreenClose.addEventListener("click", () => closeWindow(notesScreen));
-notesScreenOpen.addEventListener("click", () => openWindow(notesScreen))
-
-var biggestIndex = 1;
-
-function handleWindowTap(element) {
-  biggestIndex++;
-  element.style.zIndex = biggestIndex;
-  topBar.style.zIndex = biggestIndex + 1;
-  deselectIcon(selectedIcon);
-}
-
-function addWindowTapHandling(element) {
-  element.addEventListener("mousedown", () => handleWindowTap(element))
-}
-
-function initializeWindow(elementName) {
-  var screen = document.querySelector('#' + elementName);
-  addWindowTapHandling(screen);
-  makeClosable(elementName);
-  dragElement(screen);
-}
+//initialize windows
+initializeWindow("welcome");
 initializeWindow("notes");
+
+//open welcome window on initial page load
+openWindow(document.querySelector("#welcome"));

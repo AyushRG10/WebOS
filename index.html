@@ -1,50 +1,61 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Home</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
-    </head>
-    <body style="background-image: url(webOsBackground.jpg); background-size: cover;">
-        <div id="top" style="display: flex; justify-content: space-between; position: absolute; width: 100%; backdrop-filter: blur(10px); background-color: rgba(0, 0, 0, 0.25);
-            color: #fff; justify-content: space-between;">
-            <p style="cursor: pointer;" id="welcomeopen">LightningSilver</p>
-            <p id="time">Time</p>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebOS | Ayush</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body class="desktop-body">
+
+    <header id="topBar" class="top-bar">
+        <p id="welcomeopen" class="brand-button">LightningSilver</p>
+        <p id="time">Loading time...</p>
+    </header>
+
+    <div class="window" id="welcome">
+        <div class="windowheader" id="welcomeheader">
+            <span id="welcomeclose" class="closebutton"></span>
+            <span class="headertext">Welcome</span>
+            <div class="header-spacer"></div>
         </div>
-        <div class="window" id="welcome">
-            <p class="windowheader" id="welcomeheader">Handle</p>
-            <p class="closebutton" id="welcomeclose"></p>
-            <div class="header">
-                <img src="puertoRico.jpg">
+        <div class="window-content">
+            <div class="header-profile">
+                <img src="puertoRico.jpg" alt="Profile" class="avatar">
                 <h1>Ayush's OS</h1>
             </div>
-            <p>Welcome to my personal OS! My name is Ayush Raj Geddamuri, and I am a builder, developer, and highschool student.
-            Explore my apps to learn about who I truly am, my projects, awards, and hobbies.</p>
-            <p>My goals in life are primary to get into a good university for engineering, specifically Mechanical Engineering or Mechatronics and then be succesfull
-                enough to start my own Engineering Firm and Business.</p>
+            <p>
+                Welcome to my personal OS! My name is Ayush, and I am a builder, developer, and high school student.
+                Explore my apps to learn about who I truly am, my projects, awards, and hobbies.
+            </p>
+            <p>
+                My goals in life are primarily to get into a good university for engineering, specifically Mechanical Engineering or Mechatronics, and then start my own Engineering Firm.
+            </p>
         </div>
-        <div id="desktopApps" style="padding-top: 64px; padding-left: 16px;">
-            <div id="notesopen" style="text-align: center; padding: 16px; filter: drop-shadow(0 0 8px black); width: fit-content;">
-                <img src="notes.png" style="width: 64px; height: 64px; border-radius: 16px;">
-                <p style="margin: 0px; color: #fff;">Notes</p>
-            </div>
-        </div>
-        <div class="window" id="notes" style="display: none;">
-            <div class="windowheader" id="notesheader">
-                <div class="closebutton" id="notesclose">
-                </div>
-                <p class="headertext">Notes</p>
-                <div style="width: 16px; margin-right: 6x; height: 16px;"></div>
-            </div>
-            <div style="background-color: #fff; margin: 6px; border-radius: 12px; width: 520px; height: 480px; padding: 16px;">
-                <p>Hacker Notes</p>
-            </div>
-        </div>
-        <div class="selected" style="background-color: white;">
+    </div>
 
+    <main id="desktopApps" class="desktop-apps">
+        <div id="notesopen" class="app-icon">
+            <img src="notes.png" alt="Notes App">
+            <p>Notes</p>
         </div>
-        <script src="script.js"></script>
-    </body>
+    </main>
+
+    <div class="window" id="notes">
+        <div class="windowheader" id="notesheader">
+            <div class="closebutton" id="notesclose"></div>
+            <p class="headertext">Notes</p>
+            <div class="header-spacer"></div>
+        </div>
+        <div class="notes-content">
+            <h2>Hacker Notes</h2>
+            <textarea id="notesArea" placeholder="Type your notes here..."></textarea>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
 </html>
