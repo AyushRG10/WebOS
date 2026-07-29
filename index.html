@@ -42,6 +42,10 @@
             <img src="notes.png" alt="Notes App">
             <p>Notes</p>
         </div>
+        <div id="simopen" class="app-icon">
+            <img src="simIcon.png" alt="Simulator App">
+            <p>Simulator</p>
+        </div>
     </main>
 
     <div class="window" id="notes">
@@ -53,6 +57,18 @@
         <div class="notes-content">
             <h2>Hacker Notes</h2>
             <textarea id="notesArea" placeholder="Type your notes here..."></textarea>
+        </div>
+    </div>
+
+    <div class="window" id="sim">
+        <div class="windowheader" id="simheader">
+            <div class="closebutton" id="simclose"></div>
+            <p class="headertext">Spaceflight Simulator</p>
+            <div class="header-spacer"></div>
+        </div>
+        <div class="sim-content">
+            <iframe src="https://ayushrg10.github.io/Stellar-Landing-Simulator/" title="Spaceflight Simulator" allow="fullscreen; keyboard" sandbox="allow-scripts allow-same-origin allow-forms">
+            </iframe>
         </div>
     </div>
 

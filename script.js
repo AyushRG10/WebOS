@@ -98,6 +98,7 @@ if (notesArea) {
 //initialize windows
 initializeWindow("welcome");
 initializeWindow("notes");
+initializeWindow("sim")
 
 //open welcome window on initial page load
 openWindow(document.querySelector("#welcome"));
