@@ -1,28 +1,20 @@
 :root {
-  --bg-space-void: #030712;
-  --bg-space-nebula: #0b1120;
-  --bg-card-glass: rgba(15, 23, 42, 0.75);
-  --border-cyan-glow: rgba(56, 189, 248, 0.35);
-  --border-cyan-focus: rgba(56, 189, 248, 0.75);
+  --dark-green: #006400;
+  --green: #008000;
+  --bright-green: #66FFoo;
+  --lime-1: #ooFFoo;
+  --light-green: #90EE90;
+  --lime-2: #32CD32;
+  --chartreuse: #78be21;
+  --yellow: #9ACD32;
+  --moss: #738f52;
+  --sage: #889682;
 
-  --accent-cyan: #38bdf8;
-  --accent-cyan-bright: #7dd3fc;
-  --accent-blue-deep: #0284c7;
-  --accent-purple: #a855f7;
-
-  --text-heading: #f0f9ff;
-  --text-body: #cbd5e1;
-  --text-muted: #64748b;
-
-  --font-heading: 'Orbitron', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'Fira Code', monospace;
+  --font-heading: 'Griffy', sans-serif;
+  --font-body: 'New Tegomin', sans-serif;
+  --font-mono: 'Yuyu Short', monospace;
 
   --backdrop-blur: blur(16px);
-  --glow-cyan-sm: 0 0 10px rgba(56, 189, 248, 0.3);
-  --glow-cyan-md: 0 0 25px rgba(56, 189, 248, 0.25);
-  --glow-cyan-lg: 0 0 40px rgba(56, 189, 248, 0.35);
-  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
 
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -34,17 +26,21 @@
   box-sizing: border-box;
 }
 
-body.desktop-body {
+.desktop-body {
   margin: 0;
   padding: 0;
-  min-height: 100vh;
-  background-color: var(--bg-space-nebula);
-  background-image: url('webOsBackground.jpg');
+  font-family: var(--font-body);
+  color: var(--text-body);
+
+  background-image: url('forestbg2.jpg');
   background-size: cover;
   background-position: center;
-  color: var(--text-body);
-  font-family: var(--font-body);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  min-height: 100vh;
   overflow: hidden;
+  user-select: none;
 }
 
 /* --- Top Bar --- */
@@ -73,10 +69,6 @@ body.desktop-body {
   transition: color 0.2s ease;
 }
 
-.brand-button:hover {
-  color: var(--accent-cyan-bright);
-}
-
 /* --- Desktop Apps Grid --- */
 .desktop-apps {
   padding-top: 64px;
@@ -97,8 +89,8 @@ body.desktop-body {
 }
 
 .app-icon:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
+  background-color: var(--light-green);
+  transform: translateY(-1px);
 }
 
 .app-icon img {
@@ -111,7 +103,7 @@ body.desktop-body {
 .app-icon p {
   margin: 6px 0 0 0;
   color: #ffffff;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 
@@ -124,7 +116,7 @@ body.desktop-body {
   border: 1px solid var(--border-cyan-glow);
   border-radius: var(--radius-md);
   backdrop-filter: blur(16px);
-  background-color: var(--bg-space-nebula);
+  background-color: var(--lime-2);
   box-shadow: var(--glass-shadow);
   color: var(--text-body);
   overflow: hidden;
@@ -136,7 +128,7 @@ body.desktop-body {
   align-items: center;
   justify-content: space-between;
   padding: 8px 14px;
-  background-color:var(--bg-space-void);
+  background-color:var(--green);
   cursor: move;
   border-bottom: 1px solid var(--border-cyan-glow);
 }
@@ -210,7 +202,7 @@ body.desktop-body {
     border: none;
     outline: none;
     resize: none;
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.95rem;
     color: #0f172a;
     background: transparent;
@@ -232,12 +224,69 @@ body.desktop-body {
 }
 
 .active-tag {
-    font-size: 0.8rem;
-    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
     color: var(--accent-cyan);
     background: rgba(56, 189, 248, 0.1);
-    border: 1px solid var(--border-cyan-glow);
+    border: 1px solid var(--sage);
     padding: 2px 10px;
-    border-radius: var(--radius-pill);
-    transition: all 0.2 ease;
+    border-radius: var(--radius-sm);
+    transition: all 1s ease;
+}
+
+/* Ambient Sound Widget Card */
+.desktop-widget {
+  position: absolute;
+  top: 80px;
+  right: 30px;
+  width: 280px;
+  padding: 18px;
+  background-color: var(--lime-2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+  color: black;
+}
+
+.widget-header h3 {
+  margin: 0 0 14px 0;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 0.95rem;
+  color: black;
+  letter-spacing: 0.5px;
+}
+
+.widget-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sound-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sound-control label {
+  font-family: var(--font-body, sans-serif);
+  font-size: 0.85rem;
+  color: black;
+  width: 100px;
+  white-space: nowrap;
+}
+
+/* Custom Styled Range Sliders */
+.sound-control input[type="range"] {
+  width: 130px; /* Prevents full-screen stretching */
+  height: 6px;
+  border-radius: 3px;
+  background: var(--dark-green);
+  outline: none;
+  cursor: pointer;
+  accent-color: red;
 }

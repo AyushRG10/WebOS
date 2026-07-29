@@ -18,6 +18,9 @@ Built to be lightweight, customizable, and simple.
   * Real-time system status
   * Window Display
   * Welcome Message Opening
+* **Ambient Sounds Player Widget:**
+  * Able to play 3 different audios
+  * Can control how loud each audio is so u can mix to any degree
 
 ## Built With
 * **HTML5:** Used for structuring the web content.
@@ -33,7 +36,8 @@ To run my WebOS online, visit [[WebOS](https://).](https://ayushrg10.github.io/W
 
 ### Locally
 To run my WebOS locally, clone this repository into your computer.
-Then, use python's live server with the command `python -m http.server` in the repository directory.
+First you have to install Python's RangeHTTPServer. Use 'pip install RangeHTTPServer'.
+Then, use python's live server with the command `python3 -m RangeHTTPServer` in the repository directory.
 Open `http://localhost:8000` in your browser to view the WebOS.
 
 ## Assets

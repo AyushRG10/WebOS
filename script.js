@@ -112,6 +112,43 @@ document.addEventListener("mousedown", (e) => {
   }
 });
 
+//Audio
+function setupAudioSlider(sliderId, audioId) {
+  const slider = document.getElementById(sliderId);
+  const audio = document.getElementById(audioId);
+
+  if (!slider || !audio) return;
+
+  slider.addEventListener("input", (e) => {
+    const volume = parseFloat(e.target.value);
+    audio.volume = volume;
+
+    if (volume > 0) {
+      if (audio.paused) {
+        // Safely play without triggering abort errors
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch((err) => {
+            console.log("Play interrupted or autoplay blocked:", err);
+          });
+        }
+      }
+    } else {
+      if (!audio.paused) {
+        audio.pause();
+      }
+    }
+  });
+}
+
+setupAudioSlider("rainVolume", "rainAudio"); //
+setupAudioSlider("windVolume", "windAudio"); //
+setupAudioSlider("stepsVolume", "stepsAudio"); //[cite: 2]
+
+setupAudioSlider("rainVolume", "rainAudio");
+setupAudioSlider("windVolume", "windAudio");
+setupAudioSlider("stepsVolume", "stepsAudio")
+
 //initialize windows
 initializeWindow("welcome");
 initializeWindow("notes");

@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Griffy&family=New+Tegomin&display=swap" rel="stylesheet">
 </head>
 <body class="desktop-body">
 
@@ -64,12 +64,35 @@
     <div class="window" id="sim">
         <div class="windowheader" id="simheader">
             <div class="closebutton" id="simclose"></div>
-            <p class="headertext">Spaceflight Simulator</p>
+            <p class="headertext">Spaceflight Simulator - Arrow Key Controls</p>
             <div class="header-spacer"></div>
         </div>
         <div class="sim-content">
             <iframe src="https://ayushrg10.github.io/Stellar-Landing-Simulator/" title="Spaceflight Simulator" allow="fullscreen; keyboard" sandbox="allow-scripts allow-same-origin allow-forms">
             </iframe>
+        </div>
+    </div>
+
+    <div class="desktop-widget" id="musicWidget">
+        <div class="widget-header">
+            <h3>Ambient Sounds Player</h3>
+        </div>
+        <div class="widget-content">
+            <div class="sound-control">
+                <label for="rainVolume">Rain</label>
+                <input type="range" id="rainVolume" min="0" max="1" step="0.01" value="0">
+                <audio id="rainAudio" loop crossorigin="anonymous" src="forestrain.mp3" preload="metadata"></audio>
+            </div>
+            <div class="sound-control">
+                <label for="windVolume">Wind</label>
+                <input type="range" id="windVolume" min="0" max="1" step="0.01" value="0">
+                <audio id="windAudio" loop crossorigin="anonymous" src="forestwind.mp3" preload="metadata"></audio>
+            </div>
+            <div class="sound-control">
+                <label for="stepsVolume">Forest Walk</label>
+                <input type="range" id="stepsVolume" min="0" max="1" step="0.01" value="0">
+                <audio id="stepsAudio" loop crossorigin="anonymous" src="forestwalk.mp3" preload="metadata"></audio>
+            </div>
         </div>
     </div>
 
