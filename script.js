@@ -139,6 +139,46 @@ function setupAudioSlider(sliderId, audioId) {
       }
     }
   });
+
+// Browser
+function setUpBrowser() {
+  const browserFrame = document.getElementById("browserFrame");
+  const appHub = document.getElementById("appHub");
+  const currentAppName = document.getElementById("currentAppName");
+  const btnHome = document.getElementById("browserHome");
+  const btnRefresh = document.getElementById("browserRefresh");
+  const hubCards = document.querySelectorAll(".hub-card");
+
+  if (!browserFrame || !appHub) return;
+
+  hubCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const targetUrl = card.getAttribute("data-url");
+      const name = card.getAttribute("data-name");
+
+      browserFrame.src = targetUrl;
+      browserFrame.style.display = "block";
+      appHub.style.display = "none";
+      if (currentAppName) currentAppName.innerHTML = name;
+    });
+  });
+
+  if (btnHome) {
+    btnHome.addEventListener("click", () => {
+      browserFrame.src = "about:blank";
+      browserFrame.style.display = "none";
+      appHub.style.display = "flex";
+      if (currentAppName) currentAppName.innerHTML = "App Hub";
+    });
+  }
+
+  if (btnRefresh) {
+    btnRefresh.addEventListener("click", () => {
+      if (browserFrame.style.display !== "none") {
+        browserFrame.src = browserFrame.src;
+      }
+    });
+  }
 }
 
 setupAudioSlider("rainVolume", "rainAudio"); //
@@ -152,7 +192,11 @@ setupAudioSlider("stepsVolume", "stepsAudio")
 //initialize windows
 initializeWindow("welcome");
 initializeWindow("notes");
-initializeWindow("sim")
+initializeWindow("sim");
+initializeWindow("browser");
+
+//Set up browser
+setupBrowser();
 
 //open welcome window on initial page load
 openWindow(document.querySelector("#welcome"));

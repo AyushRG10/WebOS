@@ -47,6 +47,10 @@
             <img src="simIcon.png" alt="Simulator App">
             <p>Simulator</p>
         </div>
+        <div id="browseropen" class="app-icon">
+            <img src="browserIcon.png" alt="Browser App">
+            <p>Browser</p>
+        </div>
     </main>
 
     <div class="window" id="notes">
@@ -93,6 +97,34 @@
                 <input type="range" id="stepsVolume" min="0" max="1" step="0.01" value="0">
                 <audio id="stepsAudio" loop crossorigin="anonymous" src="forestwalk.mp3" preload="metadata"></audio>
             </div>
+        </div>
+    </div>
+
+    <div class="window" id="browser">
+        <div class="windowheader" id="browserheader">
+            <div class="closebutton" id="browserclose"></div>
+            <p class="headertext">Restricted Web Browser</p>
+            <div class="header-space"></div>
+        </div>
+
+        <div class="browser-toolbar">
+            <button id="browserHome" title="Home App Hub">Home</button>
+            <button id="browserRefresh" title="Refresh Page">Refresh</button>
+            <span id="currentAppName" class="browser-app-title">App Hub</span>
+        </div>
+
+        <div class="browser-body">
+            <div id="appHub" class="app-hub">
+                <h3>Select a Web App</h3>
+                <div class="hub-grid">
+                    <button class="hub-card" data-url="https://en.n.wikepedia.org" data-name="Wikepedia">Wikepedia</button>
+                    <button class="hub-card" data-url="https://www.retrogames.cc" data-name="Retro Games">Retro Games</button>
+                    <button class="hub-card" data-url="https://calculator.net" data-name="Calculator">Calculator</button>
+                    <button class="hub-card" data-url="https://shadertoy.com" data-name="Shadertoy">Shadertoy</button>
+                </div>
+            </div>
+
+            <iframe id="browserFrame" class="browser-frame" src="about:blank" allow="fullscreen; autoplay"></iframe>
         </div>
     </div>
 
