@@ -49,9 +49,3 @@ Open `http://localhost:8000` in your browser to view the WebOS.
 * simIcon.png - Spaceflight Simulator Icon
 * style.css - CSS code for the WebOS
 * webOSBackground.png - WebOS Background Image
-
-## AI Usage
-AI was used for the following:
-* Debugging - when I could not solve a problem myself by looking at the code and inspecting the browser console
-* Checking the viability of a solution - originally tried to use apis for the audio but then realized I could add them into folder. Then I asked gemini if this was viable
-* Learning - I wanted to implement my other project of spaceflight simulator, but did not want to move the code into the project folder. So I asked gemini if I could access the code from another website on this website
